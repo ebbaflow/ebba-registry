@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.ebbaflow.com/registry.schema.json",
+  "title": "Ebba integration registry",
+  "description": "The curated list of integrations that Ebba's install screen offers. Each key is the install id an integration is offered under.",
+  "type": "object",
+  "required": ["integrations"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "integrations": {
+      "type": "object",
+      "propertyNames": {
+        "description": "The integration's id: lowercase letters, digits and hyphens, starting with a letter. It must equal the id in the integration's manifest.json.",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["title", "description", "url", "ref", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "The name the install screen shows, usually the manifest's name.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "description": "One or two plain sentences on what the integration does, usually the manifest's description.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "categories": {
+          "description": "Lowercase words to group the integration by, such as notifications or weather.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+        },
+        "icon": {
+          "description": "Reserved for an icon name. The install screen does not show one yet.",
+          "type": "string"
+        },
+        "url": {
+          "description": "An https URL of the source archive, pinned to `ref`, for example https://github.com/<owner>/<repo>/archive/<sha>.tar.gz.",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "ref": {
+          "description": "The immutable ref the release was made from: a 40-character commit SHA, or refs/tags/<tag>.",
+          "type": "string",
+          "pattern": "^([0-9a-f]{40}|refs/tags/[^/]+)$"
+        },
+        "path": {
+          "description": "The directory inside the archive that holds the integration, for a repository with more than one. A relative path with no leading or trailing slash and no . or .. segments.",
+          "type": "string",
+          "pattern": "^(?!.*(^|/)\\.\\.?(/|$))[^/\\\\]+(/[^/\\\\]+)*$"
+        },
+        "version": {
+          "description": "The semver in the integration's package.json at `ref`.",
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://registry.ebbaflow.com/registry.schema.json",
+  "integrations": {
+    "almanac": {
+      "title": "Almanac",
+      "description": "Answers calendar questions for one jurisdiction: working days, public holidays and their substitute days, eves, bridge days, observances, official flag days, name days, moon phases and ISO weeks.",
+      "categories": [
+        "calendar"
+      ],
+      "url": "https://github.com/ebbaflow/ebba-contrib/archive/39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad.tar.gz",
+      "ref": "39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad",
+      "path": "almanac",
+      "version": "1.0.0"
+    },
+    "elpris": {
+      "title": "Elpris",
+      "description": "Publishes the Nordic day-ahead electricity spot price for one Swedish bidding zone as a series, from elprisetjustnu.se: today's prices, and tomorrow's once they are published in the early afternoon.",
+      "categories": [
+        "energy"
+      ],
+      "url": "https://github.com/ebbaflow/ebba-contrib/archive/39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad.tar.gz",
+      "ref": "39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad",
+      "path": "elpris",
+      "version": "1.0.0"
+    },
+    "pushover": {
+      "title": "Pushover",
+      "description": "Sends push notifications through Pushover to a user or group key, and offers a push channel that asks and notifies people on their own Pushover keys.",
+      "categories": [
+        "notifications"
+      ],
+      "url": "https://github.com/ebbaflow/ebba-contrib/archive/39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad.tar.gz",
+      "ref": "39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad",
+      "path": "pushover",
+      "version": "1.0.0"
+    },
+    "smhi": {
+      "title": "SMHI",
+      "description": "Fetches the weather forecast for one point from SMHI (Swedish Meteorological and Hydrological Institute) every hour. Publishes temperature, wind, cloud, precipitation, snow and condition as forecast series, and keeps the latest forecast for the getForecast action.",
+      "categories": [
+        "weather"
+      ],
+      "url": "https://github.com/ebbaflow/ebba-contrib/archive/39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad.tar.gz",
+      "ref": "39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad",
+      "path": "smhi",
+      "version": "1.0.0"
+    },
+    "twilio-sms": {
+      "title": "Twilio SMS",
+      "description": "Sends and receives SMS through Twilio. A flow sends a text with sendSms, each incoming text emits an smsReceived event, and the sms channel lets a person get notifications and answer questions by text.",
+      "categories": [
+        "notifications",
+        "messaging"
+      ],
+      "url": "https://github.com/ebbaflow/ebba-contrib/archive/39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad.tar.gz",
+      "ref": "39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad",
+      "path": "twilio-sms",
+      "version": "1.0.0"
+    },
+    "twilio-voice": {
+      "title": "Twilio Voice",
+      "description": "Places phone calls that read a text aloud with text-to-speech, optionally asking the person to press a key to acknowledge it. Emits an event as each call is answered, acknowledged, completed or goes unanswered.",
+      "categories": [
+        "notifications",
+        "phone"
+      ],
+      "url": "https://github.com/ebbaflow/ebba-contrib/archive/39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad.tar.gz",
+      "ref": "39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad",
+      "path": "twilio-voice",
+      "version": "1.0.0"
+    }
+  }
+}

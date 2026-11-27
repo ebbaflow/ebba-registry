@@ -1,0 +1,69 @@
+name: Check
+
+# Every pull request and push to main validates registry.json against its
+# schema and the rules in scripts/check.mjs. A pull request also starts a
+# throwaway Ebba and previews each entry it adds or changes: Ebba fetches the
+# archive at the pinned ref, validates the manifest and reads package.json,
+# and the check fails unless the id and version match the entry.
+#
+# Actions are pinned by commit, with the release in a comment.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  preview:
+    if: github.event_name == 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    env:
+      # The Ebba release the entries are previewed with. Raise it when a
+      # release changes what an install accepts.
+      EBBA_IMAGE: ghcr.io/ebbaflow/ebba:latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Start Ebba
+        run: |
+          docker run -d --name ebba -p 8080:8080 "$EBBA_IMAGE" \
+            control-plane --listen :8080 --data-dir /var/lib/ebba --no-auth
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8080/api/version && exit 0
+            sleep 2
+          done
+          docker logs ebba
+          exit 1
+      - name: Preview changed entries
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git show "origin/$BASE_REF:registry.json" > "$RUNNER_TEMP/base.json" || echo '{}' > "$RUNNER_TEMP/base.json"
+          npm run check -- --preview http://127.0.0.1:8080 --base "$RUNNER_TEMP/base.json"
+      - name: Ebba log
+        if: failure()
+        run: docker logs ebba
