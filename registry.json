@@ -3,7 +3,7 @@
   "integrations": {
     "almanac": {
       "title": "Almanac",
-      "description": "Answers calendar questions for one jurisdiction: working days, public holidays and their substitute days, eves, bridge days, observances, official flag days, name days, moon phases and ISO weeks.",
+      "description": "Answers calendar questions for one jurisdiction: working days, public holidays and their substitute days, eves, bridge days, observances, official flag days, name days, moon phases and ISO weeks (preview test).",
       "categories": [
         "calendar"
       ],
@@ -14,7 +14,7 @@
     },
     "elpris": {
       "title": "Elpris",
-      "description": "Publishes the Nordic day-ahead electricity spot price for one Swedish bidding zone as a series, from elprisetjustnu.se: today's prices, and tomorrow's once they are published in the early afternoon.",
+      "description": "Publishes the Nordic day-ahead electricity spot price for one Swedish bidding zone as a series, from elprisetjustnu.se: today's prices, and tomorrow's once they are published in the early afternoon (preview test).",
       "categories": [
         "energy"
       ],
@@ -25,7 +25,7 @@
     },
     "pushover": {
       "title": "Pushover",
-      "description": "Sends push notifications through Pushover to a user or group key, and offers a push channel that asks and notifies people on their own Pushover keys.",
+      "description": "Sends push notifications through Pushover to a user or group key, and offers a push channel that asks and notifies people on their own Pushover keys (preview test).",
       "categories": [
         "notifications"
       ],
@@ -36,7 +36,7 @@
     },
     "smhi": {
       "title": "SMHI",
-      "description": "Fetches the weather forecast for one point from SMHI (Swedish Meteorological and Hydrological Institute) every hour. Publishes temperature, wind, cloud, precipitation, snow and condition as forecast series, and keeps the latest forecast for the getForecast action.",
+      "description": "Fetches the weather forecast for one point from SMHI (Swedish Meteorological and Hydrological Institute) every hour. Publishes temperature, wind, cloud, precipitation, snow and condition as forecast series, and keeps the latest forecast for the getForecast action (preview test).",
       "categories": [
         "weather"
       ],
@@ -47,7 +47,7 @@
     },
     "twilio-sms": {
       "title": "Twilio SMS",
-      "description": "Sends and receives SMS through Twilio. A flow sends a text with sendSms, each incoming text emits an smsReceived event, and the sms channel lets a person get notifications and answer questions by text.",
+      "description": "Sends and receives SMS through Twilio. A flow sends a text with sendSms, each incoming text emits an smsReceived event, and the sms channel lets a person get notifications and answer questions by text (preview test).",
       "categories": [
         "notifications",
         "messaging"
@@ -59,7 +59,7 @@
     },
     "twilio-voice": {
       "title": "Twilio Voice",
-      "description": "Places phone calls that read a text aloud with text-to-speech, optionally asking the person to press a key to acknowledge it. Emits an event as each call is answered, acknowledged, completed or goes unanswered.",
+      "description": "Places phone calls that read a text aloud with text-to-speech, optionally asking the person to press a key to acknowledge it. Emits an event as each call is answered, acknowledged, completed or goes unanswered (preview test).",
       "categories": [
         "notifications",
         "phone"
