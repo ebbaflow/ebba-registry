@@ -35,9 +35,10 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     env:
-      # The Ebba release the entries are previewed with. Raise it when a
-      # release changes what an install accepts.
-      EBBA_IMAGE: ghcr.io/ebbaflow/ebba:latest
+      # The Ebba image the entries are previewed with. Ebba has no tagged
+      # release yet, so this is the newest build; pin a release tag once
+      # there is one, so a new build cannot change what the check accepts.
+      EBBA_IMAGE: docker.io/boivie/juno:latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
