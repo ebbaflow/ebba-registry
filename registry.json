@@ -64,10 +64,10 @@
         "notifications",
         "phone"
       ],
-      "url": "https://github.com/ebbaflow/ebba-contrib/archive/39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad.tar.gz",
-      "ref": "39eee9a4d6e1d59e3d5f5bf656da6b8517c4fcad",
+      "url": "https://github.com/ebbaflow/ebba-contrib/archive/798398cb660c1a357f5c160ba6aa6b8220abd8d3.tar.gz",
+      "ref": "798398cb660c1a357f5c160ba6aa6b8220abd8d3",
       "path": "twilio-voice",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   }
 }
